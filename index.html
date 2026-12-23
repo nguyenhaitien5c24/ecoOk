@@ -837,8 +837,47 @@
       can5l: { name: 'Eco-OK! Can lớn 5 L', price: 275000 }
     };
 
-    const cart = {};
+    let cart = {};
     const fmt = (n) => n.toLocaleString('vi-VN') + 'đ';
+
+    const getUsers = () => JSON.parse(localStorage.getItem('eco_users') || '[]');
+    const getCurrentUser = () => JSON.parse(localStorage.getItem('eco_current_user') || 'null');
+
+    // Lấy key lưu giỏ hàng riêng theo email người dùng
+    function getCartKey() {
+      const user = getCurrentUser();
+      return user ? `eco_cart_${user.email}` : null;
+    }
+
+    // Chỉ lưu giỏ hàng vào localStorage khi đã đăng nhập
+    function saveCart() {
+      const key = getCartKey();
+      if (key) {
+        localStorage.setItem(key, JSON.stringify(cart));
+      }
+    }
+
+    // Tải giỏ hàng của tài khoản đang đăng nhập
+    function loadCart() {
+      const key = getCartKey();
+      if (key) {
+        cart = JSON.parse(localStorage.getItem(key) || '{}');
+      } else {
+        cart = {};
+      }
+      renderCart();
+    }
+
+    // Reset toàn bộ giỏ hàng và ô hoàn trả vỏ chai
+    function resetCart() {
+      cart = {};
+      document.getElementById('returnBottleToggle').checked = false;
+      document.getElementById('return500Qty').value = 0;
+      document.getElementById('return1lQty').value = 0;
+      document.getElementById('return5lQty').value = 0;
+      document.getElementById('orderSuccess').style.display = 'none';
+      renderCart();
+    }
 
     const openCart = () => {
       document.getElementById('cartDrawer').classList.add('open');
@@ -856,6 +895,7 @@
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
       document.getElementById('orderSuccess').style.display = 'none';
+      saveCart();
       renderCart();
       openCart();
     }
@@ -864,6 +904,7 @@
       if (!cart[id]) return;
       cart[id] += delta;
       if (cart[id] <= 0) delete cart[id];
+      saveCart();
       renderCart();
     }
 
@@ -920,9 +961,6 @@
     const tabRegister = document.getElementById('tabRegister');
     const authMsg = document.getElementById('authMsg');
 
-    const getUsers = () => JSON.parse(localStorage.getItem('eco_users') || '[]');
-    const getCurrentUser = () => JSON.parse(localStorage.getItem('eco_current_user') || 'null');
-
     function openAuthModal() {
       authMsg.textContent = '';
       authModal.classList.add('open');
@@ -939,6 +977,8 @@
         document.getElementById('custPhone').value = user.phone || '';
       } else {
         authBtn.textContent = 'Đăng nhập';
+        document.getElementById('custName').value = '';
+        document.getElementById('custPhone').value = '';
       }
     }
 
@@ -947,6 +987,8 @@
         if (confirm('Bạn muốn đăng xuất khỏi tài khoản?')) {
           localStorage.removeItem('eco_current_user');
           updateAuthUI();
+          resetCart(); // Reset sạch giỏ hàng khi đăng xuất
+          closeCart();
         }
       } else {
         openAuthModal();
@@ -993,6 +1035,7 @@
       localStorage.setItem('eco_users', JSON.stringify(users));
       localStorage.setItem('eco_current_user', JSON.stringify(newUser));
       updateAuthUI();
+      loadCart(); // Tải giỏ hàng cho tài khoản mới
       closeAuthModal();
       registerForm.reset();
     });
@@ -1009,6 +1052,7 @@
       }
       localStorage.setItem('eco_current_user', JSON.stringify(user));
       updateAuthUI();
+      loadCart(); // Tải lại giỏ hàng đã lưu của tài khoản này
       closeAuthModal();
       loginForm.reset();
     });
@@ -1030,7 +1074,8 @@
       const box = document.getElementById('orderSuccess');
       box.style.display = 'block';
       box.textContent = `Đặt hàng thành công! Mã đơn của bạn là ${orderCode}. (Bản demo giao diện bán hàng)`;
-      Object.keys(cart).forEach(k => delete cart[k]);
+      cart = {};
+      saveCart(); // Xóa giỏ hàng đã lưu sau khi chốt đơn
       this.reset();
       document.getElementById('returnBottleToggle').checked = false;
       document.getElementById('return500Qty').value = 0;
@@ -1040,7 +1085,9 @@
       renderCart();
     });
 
+    // Khởi chạy trạng thái đăng nhập và giỏ hàng khi tải trang
     updateAuthUI();
+    loadCart();
   </script>
 </body>
 </html>
