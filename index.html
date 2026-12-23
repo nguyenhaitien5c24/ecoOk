@@ -600,7 +600,7 @@
       <div class="hero-visual">
         <!-- Ảnh chai sản phẩm thật -->
         <img src="ECO500ml.png" alt="Chai nước rửa chén Eco-OK! 500 ml" class="hero-product-img" />
-        <div class="hero-caption">Ưu đãi hoàn trả vỏ chai cũ: giảm ngay 5.000đ/chai</div>
+        <div class="hero-caption">Ưu đãi hoàn trả vỏ cũ: 500 ml (-5k) • 1 L (-7k) • 5 L (-10k)</div>
       </div>
     </section>
 
@@ -763,11 +763,21 @@
       <div class="return-box">
         <label>
           <input type="checkbox" id="returnBottleToggle" onchange="renderCart()" />
-          Hoàn trả vỏ chai Eco-OK! cũ (-5.000đ/chai)
+          Hoàn trả vỏ chai/can Eco-OK! cũ
         </label>
-        <div>
-          Số lượng vỏ chai trả:
-          <input type="number" id="returnBottleQty" min="1" value="1" onchange="renderCart()" oninput="renderCart()" />
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px; font-size:0.86rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Chai 500 ml (-5.000đ/vỏ):</span>
+            <input type="number" id="return500Qty" min="0" value="0" onchange="renderCart()" oninput="renderCart()" />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Chai 1 L (-7.000đ/vỏ):</span>
+            <input type="number" id="return1lQty" min="0" value="0" onchange="renderCart()" oninput="renderCart()" />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Can 5 L (-10.000đ/vỏ):</span>
+            <input type="number" id="return5lQty" min="0" value="0" onchange="renderCart()" oninput="renderCart()" />
+          </div>
         </div>
       </div>
     </div>
@@ -889,8 +899,11 @@
       }
 
       const returnChecked = document.getElementById('returnBottleToggle').checked;
-      const returnQty = Math.max(0, parseInt(document.getElementById('returnBottleQty').value || '0', 10));
-      const discount = (returnChecked && subtotal > 0) ? Math.min(subtotal, returnQty * 5000) : 0;
+      const qty500 = Math.max(0, parseInt(document.getElementById('return500Qty').value || '0', 10));
+      const qty1l = Math.max(0, parseInt(document.getElementById('return1lQty').value || '0', 10));
+      const qty5l = Math.max(0, parseInt(document.getElementById('return5lQty').value || '0', 10));
+      const totalReturnDiscount = (qty500 * 5000) + (qty1l * 7000) + (qty5l * 10000);
+      const discount = (returnChecked && subtotal > 0) ? Math.min(subtotal, totalReturnDiscount) : 0;
 
       document.getElementById('cartCount').textContent = totalCount;
       document.getElementById('subtotalText').textContent = fmt(subtotal);
@@ -1020,6 +1033,9 @@
       Object.keys(cart).forEach(k => delete cart[k]);
       this.reset();
       document.getElementById('returnBottleToggle').checked = false;
+      document.getElementById('return500Qty').value = 0;
+      document.getElementById('return1lQty').value = 0;
+      document.getElementById('return5lQty').value = 0;
       updateAuthUI();
       renderCart();
     });
