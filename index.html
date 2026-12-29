@@ -331,6 +331,35 @@
     }
     .prod-btn:hover { background: var(--green-main); }
 
+    /* Return Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green-main);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { color: var(--green-dark); margin-bottom: 8px; font-size: 1.1rem; }
+    .step-card p { color: var(--muted); font-size: 0.92rem; }
+
     /* Note banner */
     .transparency-note {
       background: #fff8e6;
@@ -548,7 +577,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .story-grid, .ing-grid, .prod-grid {
+      .hero, .story-grid, .ing-grid, .prod-grid, .steps-grid {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
@@ -561,7 +590,6 @@
   <header>
     <nav class="nav">
       <a href="#" class="brand">
-        <!-- Logo thật từ ảnh Canva - download.png -->
         <img src="Canva - download.png" alt="Logo Eco-OK!" class="brand-logo" />
         <span>Eco-OK!</span>
       </a>
@@ -571,6 +599,7 @@
         <li><a href="#story">Câu chuyện</a></li>
         <li><a href="#ingredients">Thành phần</a></li>
         <li><a href="#products">Sản phẩm</a></li>
+        <li><a href="#return-guide">Trả vỏ chai</a></li>
       </ul>
 
       <div style="display:flex; align-items:center; gap:10px;">
@@ -598,7 +627,6 @@
       </div>
 
       <div class="hero-visual">
-        <!-- Ảnh chai sản phẩm thật -->
         <img src="ECO500ml.png" alt="Chai nước rửa chén Eco-OK! 500 ml" class="hero-product-img" />
         <div class="hero-caption">Ưu đãi hoàn trả vỏ cũ: 500 ml (-5k) • 1 L (-7k) • 5 L (-10k)</div>
       </div>
@@ -655,10 +683,10 @@
           </div>
         </div>
         <div class="ing-card">
-          <div class="ing-icon">🗯️</div>
+          <div class="ing-icon">💧</div>
           <div>
-            <h4>Xathan gum</h4>
-            <p>Chất làm đặc, làm dày ổn định và tạo độ nhớt</p>
+            <h4>Xanthan gum</h4>
+            <p>Chất làm đặc, tạo độ sánh ổn định và độ nhớt vừa phải (2 g/mẻ thử).</p>
           </div>
         </div>
         <div class="ing-card">
@@ -728,6 +756,31 @@
 
       <div class="transparency-note">
         <strong>Lưu ý minh bạch từ Eco-OK!:</strong> Theo đúng quy chuẩn chất lượng của dự án, các tuyên bố chi tiết về sức khỏe và sinh thái trên nhãn thương mại sẽ chỉ được in chính thức sau khi hoàn tất đầy đủ kết quả kiểm nghiệm từ phòng thí nghiệm được công nhận (pH, vi sinh, độ ổn định và kích ứng da).
+      </div>
+    </section>
+
+    <!-- Return Guide -->
+    <section id="return-guide">
+      <div class="section-head">
+        <h2>Quy trình 3 bước hoàn trả vỏ chai</h2>
+        <p>Chung tay giảm rác thải nhựa và nhận ngay ưu đãi trừ trực tiếp vào đơn hàng tiếp theo.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Súc sạch & giữ nguyên nắp</h3>
+          <p>Tráng qua vỏ chai/can Eco-OK! đã dùng hết và giữ lại nắp để nhóm dễ dàng vệ sinh và tái sử dụng.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Đăng ký trong giỏ hàng</h3>
+          <p>Khi đặt đơn mới, tick chọn <em>“Hoàn trả vỏ chai/can Eco-OK! cũ”</em> và nhập số lượng tương ứng.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Đổi vỏ & nhận giảm giá</h3>
+          <p>Hệ thống tự động giảm <strong>5.000đ</strong> (chai 500 ml), <strong>7.000đ</strong> (chai 1 L) hoặc <strong>10.000đ</strong> (can 5 L).</p>
+        </div>
       </div>
     </section>
   </main>
@@ -810,14 +863,12 @@
         <button class="auth-tab" id="tabRegister" type="button">Đăng ký</button>
       </div>
 
-      <!-- Form Đăng nhập -->
       <form class="auth-form" id="loginForm">
         <input type="email" id="loginEmail" placeholder="Email" required />
         <input type="password" id="loginPass" placeholder="Mật khẩu" required />
         <button type="submit" class="btn-primary" style="border-radius:10px;">Đăng nhập</button>
       </form>
 
-      <!-- Form Đăng ký -->
       <form class="auth-form" id="registerForm" style="display:none;">
         <input type="text" id="regName" placeholder="Họ và tên" required />
         <input type="tel" id="regPhone" placeholder="Số điện thoại" required />
@@ -843,13 +894,11 @@
     const getUsers = () => JSON.parse(localStorage.getItem('eco_users') || '[]');
     const getCurrentUser = () => JSON.parse(localStorage.getItem('eco_current_user') || 'null');
 
-    // Lấy key lưu giỏ hàng riêng theo email người dùng
     function getCartKey() {
       const user = getCurrentUser();
       return user ? `eco_cart_${user.email}` : null;
     }
 
-    // Chỉ lưu giỏ hàng vào localStorage khi đã đăng nhập
     function saveCart() {
       const key = getCartKey();
       if (key) {
@@ -857,7 +906,6 @@
       }
     }
 
-    // Tải giỏ hàng của tài khoản đang đăng nhập
     function loadCart() {
       const key = getCartKey();
       if (key) {
@@ -868,7 +916,6 @@
       renderCart();
     }
 
-    // Reset toàn bộ giỏ hàng và ô hoàn trả vỏ chai
     function resetCart() {
       cart = {};
       document.getElementById('returnBottleToggle').checked = false;
@@ -952,6 +999,33 @@
       document.getElementById('totalText').textContent = fmt(subtotal - discount);
     }
 
+    // Xử lý Đặt hàng
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (Object.keys(cart).length === 0) {
+        alert('Vui lòng thêm sản phẩm vào giỏ hàng trước khi đặt!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      const total = document.getElementById('totalText').textContent;
+
+      const successBox = document.getElementById('orderSuccess');
+      successBox.innerHTML = `Cảm ơn <strong>${name}</strong>!<br>Đơn hàng trị giá <strong>${total}</strong> (giao tới ${addr} - SĐT: ${phone}) đã được ghi nhận ở chế độ demo.`;
+      successBox.style.display = 'block';
+
+      cart = {};
+      saveCart();
+      document.getElementById('returnBottleToggle').checked = false;
+      document.getElementById('return500Qty').value = 0;
+      document.getElementById('return1lQty').value = 0;
+      document.getElementById('return5lQty').value = 0;
+      renderCart();
+      document.getElementById('custAddr').value = '';
+    });
+
     // Xử lý Đăng ký / Đăng nhập
     const authModal = document.getElementById('authModal');
     const authBtn = document.getElementById('authBtn');
@@ -987,7 +1061,7 @@
         if (confirm('Bạn muốn đăng xuất khỏi tài khoản?')) {
           localStorage.removeItem('eco_current_user');
           updateAuthUI();
-          resetCart(); // Reset sạch giỏ hàng khi đăng xuất
+          resetCart();
           closeCart();
         }
       } else {
@@ -1018,74 +1092,52 @@
 
     registerForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const users = getUsers();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+
+      const users = getUsers();
       if (users.some(u => u.email === email)) {
-        authMsg.style.color = '#b91c1c';
+        authMsg.style.color = '#b3261e';
         authMsg.textContent = 'Email này đã được đăng ký!';
         return;
       }
-      const newUser = {
-        name: document.getElementById('regName').value.trim(),
-        phone: document.getElementById('regPhone').value.trim(),
-        email,
-        pass: document.getElementById('regPass').value
-      };
+
+      const newUser = { name, phone, email, pass };
       users.push(newUser);
       localStorage.setItem('eco_users', JSON.stringify(users));
       localStorage.setItem('eco_current_user', JSON.stringify(newUser));
+
+      authMsg.style.color = '#3b7a3d';
+      authMsg.textContent = 'Đăng ký thành công!';
       updateAuthUI();
-      loadCart(); // Tải giỏ hàng cho tài khoản mới
-      closeAuthModal();
-      registerForm.reset();
+      loadCart();
+      setTimeout(closeAuthModal, 600);
     });
 
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value;
-      const user = getUsers().find(u => u.email === email && u.pass === pass);
-      if (!user) {
-        authMsg.style.color = '#b91c1c';
+
+      const users = getUsers();
+      const found = users.find(u => u.email === email && u.pass === pass);
+      if (!found) {
+        authMsg.style.color = '#b3261e';
         authMsg.textContent = 'Sai email hoặc mật khẩu!';
         return;
       }
-      localStorage.setItem('eco_current_user', JSON.stringify(user));
+
+      localStorage.setItem('eco_current_user', JSON.stringify(found));
+      authMsg.style.color = '#3b7a3d';
+      authMsg.textContent = 'Đăng nhập thành công!';
       updateAuthUI();
-      loadCart(); // Tải lại giỏ hàng đã lưu của tài khoản này
-      closeAuthModal();
-      loginForm.reset();
+      loadCart();
+      setTimeout(closeAuthModal, 600);
     });
 
-    // Kiểm tra đăng nhập trước khi đặt hàng
-    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (!getCurrentUser()) {
-        alert('Vui lòng đăng nhập hoặc đăng ký tài khoản để đặt hàng.');
-        closeCart();
-        openAuthModal();
-        return;
-      }
-      if (Object.keys(cart).length === 0) {
-        alert('Vui lòng thêm ít nhất một sản phẩm vào giỏ hàng trước khi đặt.');
-        return;
-      }
-      const orderCode = 'ECO' + Math.floor(100000 + Math.random() * 900000);
-      const box = document.getElementById('orderSuccess');
-      box.style.display = 'block';
-      box.textContent = `Đặt hàng thành công! Mã đơn của bạn là ${orderCode}. (Bản demo giao diện bán hàng)`;
-      cart = {};
-      saveCart(); // Xóa giỏ hàng đã lưu sau khi chốt đơn
-      this.reset();
-      document.getElementById('returnBottleToggle').checked = false;
-      document.getElementById('return500Qty').value = 0;
-      document.getElementById('return1lQty').value = 0;
-      document.getElementById('return5lQty').value = 0;
-      updateAuthUI();
-      renderCart();
-    });
-
-    // Khởi chạy trạng thái đăng nhập và giỏ hàng khi tải trang
+    // Khởi tạo giao diện khi tải trang
     updateAuthUI();
     loadCart();
   </script>
