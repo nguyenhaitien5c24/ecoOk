@@ -134,7 +134,6 @@
       font-weight: 700;
     }
 
-    /* Main content nằm trên lớp decor */
     main, footer {
       position: relative;
       z-index: 2;
@@ -396,6 +395,47 @@
     .step-card h3 { color: var(--green-dark); margin-bottom: 8px; font-size: 1.1rem; }
     .step-card p { color: var(--muted); font-size: 0.92rem; }
 
+    /* Customer Feedback Form */
+    .fb-form-wrap {
+      background: var(--yellow-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .fb-form-wrap h3 {
+      color: var(--green-dark);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .fb-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .fb-form input,
+    .fb-form select,
+    .fb-form textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      background: #fff;
+    }
+    .fb-form textarea,
+    .fb-form button {
+      grid-column: 1 / -1;
+    }
+    .fb-success {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      color: var(--green-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
     /* Note banner */
     .transparency-note {
       background: #fff8e6;
@@ -613,7 +653,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .story-grid, .ing-grid, .prod-grid, .steps-grid {
+      .hero, .story-grid, .ing-grid, .prod-grid, .steps-grid, .fb-form {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
@@ -648,6 +688,7 @@
         <li><a href="#ingredients">Thành phần</a></li>
         <li><a href="#products">Sản phẩm</a></li>
         <li><a href="#return-guide">Trả vỏ chai</a></li>
+        <li><a href="#feedback">Phản hồi</a></li>
       </ul>
 
       <div style="display:flex; align-items:center; gap:10px;">
@@ -829,6 +870,31 @@
           <h3>Đổi vỏ & nhận giảm giá</h3>
           <p>Hệ thống tự động giảm <strong>5.000đ</strong> (chai 500 ml), <strong>7.000đ</strong> (chai 1 L) hoặc <strong>10.000đ</strong> (can 5 L).</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Customer Feedback -->
+    <section id="feedback">
+      <div class="section-head">
+        <h2>Phản hồi từ khách hàng</h2>
+        <p>Chia sẻ cảm nhận của bạn sau khi dùng thử Eco-OK! để giúp nhóm cải thiện sản phẩm tốt hơn.</p>
+      </div>
+
+      <div class="fb-form-wrap">
+        <h3>Gửi phản hồi của bạn</h3>
+        <form class="fb-form" id="feedbackForm">
+          <input type="text" id="fbName" placeholder="Tên của bạn (không bắt buộc)" />
+          <select id="fbRating" aria-label="Đánh giá sao">
+            <option value="5">★★★★★ (5/5 - Rất hài lòng)</option>
+            <option value="4">★★★★☆ (4/5 - Hài lòng)</option>
+            <option value="3">★★★☆☆ (3/5 - Bình thường)</option>
+            <option value="2">★★☆☆☆ (2/5 - Cần cải thiện)</option>
+            <option value="1">★☆☆☆☆ (1/5 - Chưa tốt)</option>
+          </select>
+          <textarea id="fbComment" rows="4" placeholder="Chia sẻ trải nghiệm rửa bát, mùi hương, độ dịu nhẹ cho da tay..." required></textarea>
+          <button type="submit" class="btn-primary" style="border-radius:12px;">Gửi đánh giá</button>
+        </form>
+        <div class="fb-success" id="fbSuccess">Cảm ơn bạn đã gửi phản hồi cho Eco-OK!</div>
       </div>
     </section>
   </main>
@@ -1183,6 +1249,15 @@
       updateAuthUI();
       loadCart();
       setTimeout(closeAuthModal, 600);
+    });
+
+    // Xử lý Form phản hồi (chỉ nhận và hiện thông báo cảm ơn, không lưu lại)
+    document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      const msg = document.getElementById('fbSuccess');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3500);
     });
 
     // Khởi tạo giao diện khi tải trang
