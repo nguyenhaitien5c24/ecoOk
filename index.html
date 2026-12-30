@@ -139,6 +139,36 @@
       z-index: 2;
     }
 
+    /* Dải nền xen kẽ full màn hình */
+    .band-white {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .band-green-soft {
+      width: 100%;
+      background: rgba(231, 241, 211, 0.55);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Đường lượn sóng SVG trước footer */
+    .footer-wave {
+      display: block;
+      width: 100%;
+      height: 54px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 2;
+      line-height: 0;
+    }
+    .footer-wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     /* Hero */
     .hero {
       max-width: 1180px;
@@ -272,7 +302,7 @@
       gap: 18px;
     }
     .ing-card {
-      background: #fff;
+      background: var(--cream-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
@@ -452,8 +482,8 @@
     footer {
       background: var(--green-dark);
       color: #eef5c9;
-      padding: 40px 20px;
-      margin-top: 40px;
+      padding: 36px 20px 44px;
+      margin-top: 0;
     }
     .footer-inner {
       max-width: 1180px;
@@ -743,57 +773,59 @@
       </div>
     </section>
 
-    <!-- Ingredients -->
-    <section id="ingredients">
-      <div class="section-head">
-        <h2>6 Nguyên liệu tự nhiên quen thuộc</h2>
-        <p>Công thức giúp làm sạch dầu mỡ hiệu quả, khử mùi và dịu nhẹ với da tay.</p>
-      </div>
-      <div class="ing-grid">
-        <div class="ing-card">
-          <div class="ing-icon">🌿</div>
-          <div>
-            <h4>Bồ kết (Gleditsia)</h4>
-            <p>Chất tạo bọt và làm sạch tự nhiên, dịu nhẹ, không gây kích ứng da.</p>
+    <!-- Ingredients (Dải nền trắng full màn hình) -->
+    <div class="band-white">
+      <section id="ingredients">
+        <div class="section-head">
+          <h2>6 Nguyên liệu tự nhiên quen thuộc</h2>
+          <p>Công thức giúp làm sạch dầu mỡ hiệu quả, khử mùi và dịu nhẹ với da tay.</p>
+        </div>
+        <div class="ing-grid">
+          <div class="ing-card">
+            <div class="ing-icon">🌿</div>
+            <div>
+              <h4>Bồ kết (Gleditsia)</h4>
+              <p>Chất tạo bọt và làm sạch tự nhiên, dịu nhẹ, không gây kích ứng da.</p>
+            </div>
+          </div>
+          <div class="ing-card">
+            <div class="ing-icon">🍋</div>
+            <div>
+              <h4>Chanh tươi</h4>
+              <p>Hỗ trợ tẩy dầu mỡ và kháng khuẩn tự nhiên cho chén đĩa.</p>
+            </div>
+          </div>
+          <div class="ing-card">
+            <div class="ing-icon">🍊</div>
+            <div>
+              <h4>Vỏ bưởi / dứa</h4>
+              <p>Chiết xuất tinh dầu tự nhiên, mang lại hương thơm tươi mát dễ chịu.</p>
+            </div>
+          </div>
+          <div class="ing-card">
+            <div class="ing-icon">💧</div>
+            <div>
+              <h4>Xanthan gum</h4>
+              <p>Chất làm đặc, tạo độ sánh ổn định và độ nhớt vừa phải.</p>
+            </div>
+          </div>
+          <div class="ing-card">
+            <div class="ing-icon">🫙</div>
+            <div>
+              <h4>Giấm trắng (5%)</h4>
+              <p>Giúp khử mùi tanh thực phẩm và hỗ trợ sát khuẩn nhẹ.</p>
+            </div>
+          </div>
+          <div class="ing-card">
+            <div class="ing-icon">✨</div>
+            <div>
+              <h4>Baking soda</h4>
+              <p>Tăng cường khả năng đánh bay dầu mỡ bám dính, điều chỉnh theo độ pH.</p>
+            </div>
           </div>
         </div>
-        <div class="ing-card">
-          <div class="ing-icon">🍋</div>
-          <div>
-            <h4>Chanh tươi</h4>
-            <p>Hỗ trợ tẩy dầu mỡ và kháng khuẩn tự nhiên cho chén đĩa.</p>
-          </div>
-        </div>
-        <div class="ing-card">
-          <div class="ing-icon">🍊</div>
-          <div>
-            <h4>Vỏ bưởi / dứa</h4>
-            <p>Chiết xuất tinh dầu tự nhiên, mang lại hương thơm tươi mát dễ chịu.</p>
-          </div>
-        </div>
-        <div class="ing-card">
-          <div class="ing-icon">💧</div>
-          <div>
-            <h4>Xanthan gum</h4>
-            <p>Chất làm đặc, tạo độ sánh ổn định và độ nhớt vừa phải.</p>
-          </div>
-        </div>
-        <div class="ing-card">
-          <div class="ing-icon">🫙</div>
-          <div>
-            <h4>Giấm trắng (5%)</h4>
-            <p>Giúp khử mùi tanh thực phẩm và hỗ trợ sát khuẩn nhẹ.</p>
-          </div>
-        </div>
-        <div class="ing-card">
-          <div class="ing-icon">✨</div>
-          <div>
-            <h4>Baking soda</h4>
-            <p>Tăng cường khả năng đánh bay dầu mỡ bám dính, điều chỉnh theo độ pH.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Products -->
     <section id="products">
@@ -848,30 +880,32 @@
       </div>
     </section>
 
-    <!-- Return Guide -->
-    <section id="return-guide">
-      <div class="section-head">
-        <h2>Quy trình 3 bước hoàn trả vỏ chai</h2>
-        <p>Chung tay giảm rác thải nhựa và nhận ngay ưu đãi trừ trực tiếp vào đơn hàng tiếp theo.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Tráng chai</h3>
-          <p>Tráng qua vỏ chai/can Eco-OK! đã dùng hết để nhóm dễ dàng vệ sinh và tái chế.</p>
+    <!-- Return Guide (Dải nền xanh nhạt full màn hình) -->
+    <div class="band-green-soft">
+      <section id="return-guide">
+        <div class="section-head">
+          <h2>Quy trình 3 bước hoàn trả vỏ chai</h2>
+          <p>Chung tay giảm rác thải nhựa và nhận ngay ưu đãi trừ trực tiếp vào đơn hàng tiếp theo.</p>
         </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Đăng ký trong giỏ hàng</h3>
-          <p>Khi đặt đơn mới, tick chọn <em>“Hoàn trả vỏ chai/can Eco-OK! cũ”</em> và nhập số lượng tương ứng.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Tráng chai</h3>
+            <p>Tráng qua vỏ chai/can Eco-OK! đã dùng hết để nhóm dễ dàng vệ sinh và tái chế.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Đăng ký trong giỏ hàng</h3>
+            <p>Khi đặt đơn mới, tick chọn <em>“Hoàn trả vỏ chai/can Eco-OK! cũ”</em> và nhập số lượng tương ứng.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Đổi vỏ & nhận giảm giá</h3>
+            <p>Hệ thống tự động giảm <strong>5.000đ</strong> (chai 500 ml), <strong>7.000đ</strong> (chai 1 L) hoặc <strong>10.000đ</strong> (can 5 L).</p>
+          </div>
         </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Đổi vỏ & nhận giảm giá</h3>
-          <p>Hệ thống tự động giảm <strong>5.000đ</strong> (chai 500 ml), <strong>7.000đ</strong> (chai 1 L) hoặc <strong>10.000đ</strong> (can 5 L).</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Customer Feedback -->
     <section id="feedback">
@@ -898,6 +932,13 @@
       </div>
     </section>
   </main>
+
+  <!-- Đường lượn sóng SVG ngăn cách Footer -->
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,32 C240,78 480,0 720,38 C960,76 1200,12 1440,42 L1440,80 L0,80 Z" fill="#214e2a"></path>
+    </svg>
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -1113,7 +1154,6 @@
       document.getElementById('totalText').textContent = fmt(subtotal - discount);
     }
 
-    // Xử lý Đặt hàng
     document.getElementById('checkoutForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (Object.keys(cart).length === 0) {
@@ -1140,7 +1180,6 @@
       document.getElementById('custAddr').value = '';
     });
 
-    // Xử lý Đăng ký / Đăng nhập
     const authModal = document.getElementById('authModal');
     const authBtn = document.getElementById('authBtn');
     const loginForm = document.getElementById('loginForm');
@@ -1251,7 +1290,6 @@
       setTimeout(closeAuthModal, 600);
     });
 
-    // Xử lý Form phản hồi (chỉ nhận và hiện thông báo cảm ơn, không lưu lại)
     document.getElementById('feedbackForm').addEventListener('submit', (e) => {
       e.preventDefault();
       e.target.reset();
@@ -1260,7 +1298,6 @@
       setTimeout(() => { msg.style.display = 'none'; }, 3500);
     });
 
-    // Khởi tạo giao diện khi tải trang
     updateAuthUI();
     loadCart();
   </script>
