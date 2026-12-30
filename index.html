@@ -26,15 +26,39 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  background-color: var(--cream-bg);
-  background-image:
-    radial-gradient(circle at 8% 18%, rgba(127, 176, 105, 0.16) 0%, transparent 24%),
-    radial-gradient(circle at 92% 35%, rgba(217, 160, 54, 0.11) 0%, transparent 22%),
-    radial-gradient(circle at 5% 65%, rgba(59, 122, 61, 0.12) 0%, transparent 25%),
-    radial-gradient(circle at 94% 80%, rgba(127, 176, 105, 0.15) 0%, transparent 24%);
-  background-attachment: fixed;
-  color: var(--text);
-  line-height: 1.6;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 8% 18%, rgba(127, 176, 105, 0.16) 0%, transparent 24%),
+        radial-gradient(circle at 92% 35%, rgba(217, 160, 54, 0.11) 0%, transparent 22%),
+        radial-gradient(circle at 5% 65%, rgba(59, 122, 61, 0.12) 0%, transparent 25%),
+        radial-gradient(circle at 94% 80%, rgba(127, 176, 105, 0.15) 0%, transparent 24%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Họa tiết 2 bên rìa màn hình lớn */
+    .side-decor {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      pointer-events: none;
+      z-index: 1;
+      font-size: 2rem;
+      opacity: 0.22;
+    }
+    .side-decor.left { left: 10px; }
+    .side-decor.right { right: 10px; }
+    .side-decor span:nth-child(2) { transform: translateX(14px) rotate(18deg); }
+    .side-decor span:nth-child(3) { transform: translateX(-8px) rotate(-12deg); }
+
+    @media (max-width: 1320px) {
+      .side-decor { display: none; }
     }
 
     /* Header */
@@ -108,6 +132,12 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
+    }
+
+    /* Main content nằm trên lớp decor */
+    main, footer {
+      position: relative;
+      z-index: 2;
     }
 
     /* Hero */
@@ -593,6 +623,18 @@
 </head>
 <body>
 
+  <!-- Họa tiết trang trí 2 bên lề (chỉ hiện trên màn hình lớn) -->
+  <div class="side-decor left" aria-hidden="true">
+    <span>🌿</span>
+    <span>🍋</span>
+    <span>🫧</span>
+  </div>
+  <div class="side-decor right" aria-hidden="true">
+    <span>🫧</span>
+    <span>🍃</span>
+    <span>♻️</span>
+  </div>
+
   <header>
     <nav class="nav">
       <a href="#" class="brand">
@@ -692,7 +734,7 @@
           <div class="ing-icon">💧</div>
           <div>
             <h4>Xanthan gum</h4>
-            <p>Chất làm đặc, tạo độ sánh ổn định và độ nhớt vừa phải.</p>
+            <p>Chất làm đặc, tạo độ sánh ổn định và độ nhớt vừa phải (2 g/mẻ thử).</p>
           </div>
         </div>
         <div class="ing-card">
@@ -774,8 +816,8 @@
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Tráng chai</h3>
-          <p>Tráng qua vỏ chai/can Eco-OK! đã dùng hết để nhóm dễ dàng vệ sinh và tái chế.</p>
+          <h3>Súc sạch & giữ nguyên nắp</h3>
+          <p>Tráng qua vỏ chai/can Eco-OK! đã dùng hết và giữ lại nắp để nhóm dễ dàng vệ sinh và tái sử dụng.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
