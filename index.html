@@ -705,6 +705,41 @@
       .nav-links { display: none; }
       .hero { padding-top: 32px; }
     }
+    /* Bỏ gạch chân, chuyển màu đen và cho menu vào khung bo góc tròn */
+.nav-links {
+  gap: 8px;
+}
+
+.nav-links a,
+.nav-links a:visited,
+.nav-links a:active {
+  color: #1f2e21;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--yellow-soft);
+  color: var(--green-dark);
+  border-color: var(--green-main);
+}
+    /* Trả nền mục Thành phần về tiệp màu với trên/dưới, thẻ trắng như cũ */
+.band-white {
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+}
+
+.ing-card {
+  background: #fff;
+}
   </style>
 </head>
 <body>
